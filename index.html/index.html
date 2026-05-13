@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>はじめての副業Navi｜わたしの未来デザイン by Meg</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;700;900&display=swap');
+
+        :root {
+            --soft-yellow: #fffdf0;
+            --main-coral: #ff8e8e;
+            --main-orange: #ffb347;
+            --text-gray: #5a5a5a;
+            --line-green: #06C755;
+        }
+
+        body {
+            font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Zen Maru Gothic", sans-serif;
+            background-color: var(--soft-yellow);
+            color: var(--text-gray);
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+        }
+
+        .title-font { font-family: "Kiwi Maru", serif; font-weight: 500; }
+
+        .note-card {
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 10px 0px rgba(255, 179, 71, 0.1);
+            border: 2px solid #ffeeba;
+        }
+
+        .choice-btn {
+            background: #fff;
+            border: 2px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--main-orange);
+            background-color: #fff9f0;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn {
+            color: #94a3b8;
+            border-bottom: 3px solid transparent;
+            font-weight: 900;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding-bottom: 0.75rem;
+        }
+        .tab-btn.active {
+            color: var(--main-orange);
+            border-bottom-color: var(--main-orange);
+        }
+
+        .guide-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .guide-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 179, 71, 0.15);
+            border-color: var(--main-orange);
+        }
+
+        .btn-go {
+            background: linear-gradient(to right, #ffb347, #ff8e8e);
+            color: white;
+            font-weight: 900;
+            box-shadow: 0 6px 15px rgba(255, 142, 142, 0.4);
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <!-- ヘッダー -->
+    <header class="py-12 px-6 text-center">
+        <div class="max-w-2xl mx-auto">
+            <div class="inline-block bg-white px-5 py-1.5 rounded-full text-xs font-bold text-orange-400 mb-6 border border-orange-100 tracking-widest uppercase">
+                Hajimete no Fukugyou Navi
+            </div>
+            <h1 class="text-3xl md:text-5xl title-font font-bold mb-6 text-slate-800 leading-tight text-balance">
+                はじめての副業Navi
+            </h1>
+            <p class="text-sm md:text-base text-slate-500 max-w-lg mx-auto leading-relaxed">
+                「何か始めてみたいけれど、何からすればいい？」<br>
+                そんな不安を、ワクワクに変えるお手伝いをします。<br>
+                Megと一緒に、あなたらしい未来をデザインしましょう。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-5">
+
+        <!-- タブ切り替え -->
+        <div class="flex justify-center gap-8 md:gap-16 mb-12 border-b border-orange-100">
+            <button onclick="switchTab('diag')" id="btn-diag" class="tab-btn active text-sm md:text-base uppercase tracking-widest">副業診断</button>
+            <button onclick="switchTab('library')" id="btn-library" class="tab-btn text-sm md:text-base uppercase tracking-widest">実践ライブラリ</button>
+        </div>
+
+        <!-- 1. 診断セクション -->
+        <div id="tab-diag" class="fade-in">
+            <div id="quiz-section" class="note-card p-8 md:p-14 mb-10 max-w-4xl mx-auto">
+                <!-- 質問 1 -->
+                <div id="q1" class="fade-in">
+                    <div class="flex items-center gap-3 mb-8 text-left">
+                        <div class="w-10 h-10 rounded-full bg-orange-400 text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-700">一番の「目標」はどれに近いですか？</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button class="choice-btn group" onclick="nextQ(1, 'fast')">
+                            <div class="text-sm font-bold text-orange-500 mb-2">手軽にスタートしたい</div>
+                            <p class="text-xs text-slate-400">今日明日からでも始められて、すぐにお小遣いになるような確かなことから始めたい。</p>
+                        </button>
+                        <button class="choice-btn group" onclick="nextQ(1, 'future')">
+                            <div class="text-sm font-bold text-orange-500 mb-2">自分を磨いていきたい</div>
+                            <p class="text-xs text-slate-400">時間はかかっても、将来的に在宅でお仕事ができるような「特技」を身につけたい。</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Q2, Q3 (JS) -->
+                <div id="q2" class="hidden fade-in">
+                    <div class="flex items-center gap-3 mb-8 text-left">
+                        <div class="w-10 h-10 rounded-full bg-orange-400 text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-700">使える時間はどれくらい？</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button class="choice-btn" onclick="nextQ(2, 'low')">家事の合間に30分</button>
+                        <button class="choice-btn" onclick="nextQ(2, 'mid')">1時間くらい</button>
+                        <button class="choice-btn" onclick="nextQ(2, 'high')">たっぷり</button>
+                    </div>
+                </div>
+
+                <div id="q3" class="hidden fade-in">
+                    <div class="flex items-center gap-3 mb-8 text-left">
+                        <div class="w-10 h-10 rounded-full bg-orange-400 text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-700">どんな作業が楽しそう？</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button class="choice-btn" onclick="showResult('organize')">お片付け</button>
+                        <button class="choice-btn" onclick="showResult('chat')">おしゃべり</button>
+                        <button class="choice-btn" onclick="showResult('learn')">新しいこと</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 結果表示エリア -->
+            <div id="result-area" class="hidden max-w-4xl mx-auto text-balance">
+                <div class="note-card p-8 md:p-12 border-t-[12px] border-orange-400 text-center md:text-left">
+                    <h2 id="res-name" class="text-2xl md:text-3xl font-bold mb-4 text-slate-800">---タイプ</h2>
+                    <p id="res-desc" class="text-sm text-slate-500 mb-8"></p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-orange-50 p-6 rounded-2xl">
+                            <p id="step1-text" class="text-sm text-slate-600 font-bold"></p>
+                        </div>
+                        <p class="text-xs text-slate-400 italic text-center md:text-left mt-4 px-2">詳細は「実践ライブラリ」タブの各ガイドをご覧ください🌸</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 実践ライブラリ -->
+        <div id="tab-library" class="hidden fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- ガイド 1: スプレッドシート -->
+                <div class="guide-card p-8 flex flex-col h-full">
+                    <div class="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center text-blue-500 text-2xl mb-6">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 leading-tight">ゼロから始める<br>スプレッドシート家計簿</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-8 flex-grow">
+                        計算の手間をゼロにする、超シンプル家計簿の作り方。Googleスプレッドシートの基本操作からSUM関数までを優しく解説。
+                    </p>
+                    <a href="https://docs.google.com/document/d/1lOtQq7Er-QwOP69OaS1ImLvdJp2Q8ewnQXZVUkNmWOM/edit?usp=sharing" target="_blank" class="btn-go py-4 rounded-xl text-center text-xs font-black tracking-widest uppercase">
+                        ガイドを開く
+                    </a>
+                </div>
+
+                <!-- ガイド 2: ヴィーナスウォーカー × メルカリ -->
+                <div class="guide-card p-8 flex flex-col h-full">
+                    <div class="bg-rose-50 w-14 h-14 rounded-2xl flex items-center justify-center text-rose-500 text-2xl mb-6">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 leading-tight">ヴィーナスウォーカー<br>＋ メルカリ出品ガイド</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-8 flex-grow">
+                        美容モニターの始め方と、届いた商品をメルカリで「早く・高く」売るための撮影＆配送テクニックを完全網羅。
+                    </p>
+                    <a href="https://docs.google.com/document/d/1vSqMZGLEBOHXmfpu7_L3zQIrcU7IgVDaNUiwrVM-X_4/edit?usp=sharing" target="_blank" class="btn-go py-4 rounded-xl text-center text-xs font-black tracking-widest uppercase" style="background: linear-gradient(to right, #ff8e8e, #d88395);">
+                        ガイドを開く
+                    </a>
+                </div>
+
+                <!-- ガイド 3: ご近所ワーク -->
+                <div class="guide-card p-8 flex flex-col h-full">
+                    <div class="bg-emerald-50 w-14 h-14 rounded-2xl flex items-center justify-center text-emerald-500 text-2xl mb-6">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 leading-tight">はじめての<br>「ご近所ワーク」入門</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-8 flex-grow">
+                        お散歩やお買い物を「お仕事」に変える方法。アパート清掃や空き家チェックなど、地域に根ざした新しい働き方を提案。
+                    </p>
+                    <a href="https://docs.google.com/document/d/1MasJn-XE_ljtlbRpJwv6Bg_3ZWTOhlhgjcuXVyEeuls/edit?usp=sharing" target="_blank" class="btn-go py-4 rounded-xl text-center text-xs font-black tracking-widest uppercase" style="background: linear-gradient(to right, #81c784, #4a7c59);">
+                        ガイドを開く
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- もっと学びたい方向け -->
+            <div class="mt-20 p-10 bg-slate-800 text-white rounded-[2rem] text-center relative overflow-hidden shadow-2xl">
+                <div class="relative z-10 px-4">
+                    <h3 class="text-xl font-bold mb-4 font-serif">一人で悩んでいませんか？</h3>
+                    <p class="text-sm text-slate-400 mb-8 max-w-lg mx-auto leading-relaxed">
+                        ガイドを読んでも「私の場合はどうすればいい？」と迷ったら、いつでもMegへメッセージをくださいね。
+                    </p>
+                    <!-- LINEリンクを更新 -->
+                    <a href="https://rhld3j4a.autosns.app/line" target="_blank" class="inline-flex items-center gap-4 bg-[#06C755] px-10 py-5 rounded-full font-bold text-lg hover:brightness-105 transition-all shadow-xl active:scale-95">
+                        <i class="fab fa-line text-3xl"></i>
+                        <span>Megに直接相談してみる</span>
+                    </a>
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-24 text-center py-10 opacity-40 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center gap-4">
+            <p class="text-[10px] font-black tracking-[0.5em] uppercase">&copy; はじめての副業Navi by Meg</p>
+        </div>
+    </footer>
+
+    <script>
+        let answers = {};
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + tabId).classList.add('active');
+            
+            document.getElementById('tab-diag').classList.add('hidden');
+            document.getElementById('tab-library').classList.add('hidden');
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function nextQ(num, val) {
+            answers[`q${num}`] = val;
+            document.getElementById(`q${num}`).classList.add('hidden');
+            const next = document.getElementById(`q${num+1}`);
+            if (next) next.classList.remove('hidden');
+        }
+
+        function showResult(lastVal) {
+            answers['q3'] = lastVal;
+            document.getElementById('quiz-section').classList.add('hidden');
+            const resArea = document.getElementById('result-area');
+            resArea.classList.remove('hidden');
+            
+            const data = (answers.q1 === 'fast') ? {
+                name: "堅実お片付けタイプ",
+                desc: "身の回りを整えながら確実にお金を作るのが得意なタイプです。まずは家をスッキリさせて、心の余裕も作りましょう。",
+                s1: "まずは家の中の不用品を1つ出品してみましょう！「ヴィーナスウォーカー＋メルカリ」のガイドがおすすめです。"
+            } : {
+                name: "未来クリエイタータイプ",
+                desc: "自分の想いを言葉にして、誰かの役に立つ発信に向いています。時間をかけて資産を育てていく楽しさを味わってください。",
+                s1: "自分の好きなことを書き出すことから。ブログやAI執筆などの新しい学びに挑戦してみましょう。"
+            };
+            
+            document.getElementById('res-name').innerText = data.name;
+            document.getElementById('res-desc').innerText = data.desc;
+            document.getElementById('step1-text').innerText = data.s1;
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
